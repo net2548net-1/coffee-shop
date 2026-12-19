@@ -1,0 +1,32 @@
+### ทดสอบ API ด้วย VS Code REST Client (คลิก "Send Request" เหนือแต่ละคำขอ)
+@baseUrl = http://localhost:8081/api
+
+### ทดสอบว่าเซิร์ฟเวอร์ทำงาน
+GET {{baseUrl}}/hello
+
+### อ่านเมนูทั้งหมด
+GET {{baseUrl}}/coffees
+
+### อ่านเมนู id 1
+GET {{baseUrl}}/coffees/1
+
+### อ่านเมนู id ที่ไม่มี (ต้องได้ 404)
+GET {{baseUrl}}/coffees/999
+
+### เพิ่มเมนูใหม่ (ต้องได้ 201)
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{
+  "name": "Flat White",
+  "price": 75,
+  "type": "hot"
+}
+
+### เพิ่มเมนูโดยส่งข้อมูลไม่ครบ (ต้องได้ 400)
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{
+  "name": "No Price"
+}

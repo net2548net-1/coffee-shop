@@ -30,3 +30,25 @@ Content-Type: application/json
 {
   "name": "No Price"
 }
+
+### แก้ราคาเมนู id 1 (ต้องได้ 200)
+PATCH {{baseUrl}}/coffees/1
+Content-Type: application/json
+
+{
+  "price": 60
+}
+
+### แก้เมนู id ที่ไม่มี (ต้องได้ 404)
+PATCH {{baseUrl}}/coffees/999
+Content-Type: application/json
+
+{
+  "price": 60
+}
+
+### ลบเมนู id 5 (ต้องได้ 204)
+DELETE {{baseUrl}}/coffees/5
+
+### ลบเมนู id ที่ไม่มี (ต้องได้ 404)
+DELETE {{baseUrl}}/coffees/999

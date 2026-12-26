@@ -52,3 +52,11 @@ DELETE {{baseUrl}}/coffees/5
 
 ### ลบเมนู id ที่ไม่มี (ต้องได้ 404)
 DELETE {{baseUrl}}/coffees/999
+
+### ปิดการขายเมนู id 1 (ต้องได้ 200 และ available เป็น false)
+PATCH {{baseUrl}}/coffees/1
+Content-Type: application/json
+
+{
+  "available": false
+}
